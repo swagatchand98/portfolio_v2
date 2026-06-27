@@ -25,5 +25,11 @@ Personal portfolio for Swagat Saswat Chand — a minimal, single-page, text-firs
 ## Conventions
 
 - Skill/social icons come from `react-icons` (`si` + `fa6`). Simple Icons dropped some brands (AWS, LinkedIn, DynamoDB, React Native) — those use `fa6`/fallbacks. Verify an export exists in `node_modules/react-icons/*/index.d.ts` before importing, or the build breaks.
-- The avatar is resolved from disk: drop `public/avatar.{jpg,jpeg,png,webp}` and `Header.tsx` uses it; otherwise it renders the "SC" monogram.
+- The avatar is resolved from disk: drop `public/avatar.{jpg,jpeg,png,webp}` and `Header.tsx` uses it; otherwise it renders the "SC" monogram. (Currently `public/swagat.jpeg` is the live avatar — it's first in the candidate list.)
 - Resume lives at `public/resume.pdf`.
+
+## SEO
+
+- `src/lib/seo.ts` is the single source of truth — `siteUrl` (canonical domain `https://swagatchand.me`), keywords, `sameAs`, and the schema.org `personJsonLd()`. Change the domain in one place here.
+- `layout.tsx` holds the Metadata API config (canonical, robots, OpenGraph/Twitter) and injects the Person JSON-LD `<script>`.
+- File-based metadata routes generate the rest: `opengraph-image.tsx` (generated 1200×630 via `next/og`; `twitter-image.tsx` re-exports it), `icon.tsx`/`apple-icon.tsx` (generated "SC" monogram — there is intentionally no `favicon.ico`), `robots.ts`, and `sitemap.ts`.
